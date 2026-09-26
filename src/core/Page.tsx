@@ -1,21 +1,27 @@
-import React from "react";
 import {Layer, Rect, Stage} from "react-konva";
+import {mmToPx} from "./utils/DimensionsCalculator.ts";
+import type {PageGeometry} from "../types/geometry.ts";
+import {useState} from "react";
 
-class Page extends React.Component {
-    render() {
-        return (
-            <Stage width={500} height={500}>
-                <Layer>
-                    <Rect
-                        width={500}
-                        height={500}
-                        x={0}
-                        y={0}
-                        fill="#FFF"/>
-                </Layer>
-            </Stage>
-        );
-    }
+const Page = ({geometry}: {geometry: PageGeometry}) => {
+    const [pageWidth, setPageWidth] = useState(mmToPx(geometry.trimWidth));
+    const [pageHeight, setPageHeigth] = useState(mmToPx(geometry.trimHeight));
+
+
+    return (
+        <Stage width={pageWidth} height={pageHeight}>
+            <Layer>
+                <Rect
+                    width={pageWidth}
+                    height={pageHeight}
+                    x={0}
+                    y={0}
+                    fill="#FFF"/>
+            </Layer>
+            <Layer>
+            </Layer>
+        </Stage>
+    );
 }
 
 export default Page;
