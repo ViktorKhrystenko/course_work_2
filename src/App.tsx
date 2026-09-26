@@ -7,16 +7,16 @@ function App() {
     trimWidth: 210,
     trimHeight: 297,
 
-    bleed: 0,
+    bleed: 5,
 
     margins: {
       top: 0,
       bottom: 0,
-      inner: 0,
+      inner: 10,
       outer: 0,
     },
 
-    isRightPage: true
+    isRightPage: false
   }
 
   return (<div>
