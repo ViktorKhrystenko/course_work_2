@@ -1,4 +1,6 @@
 export interface PageGeometry {
+    id: string;
+
     trimWidth: number;
     trimHeight: number;
 

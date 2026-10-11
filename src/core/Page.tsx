@@ -1,36 +1,44 @@
-import {Layer, Rect, Stage} from "react-konva";
+import {Rect, Group} from "react-konva";
 import {mmToPx} from "./utils/DimensionsCalculator.ts";
 import type {PageGeometry} from "../types/geometry.ts";
-import {useState} from "react";
 import PolygraphicalZones from "./PolygraphicalZones.tsx";
+import React from "react";
 
-const Page = ({geometry}: {geometry: PageGeometry}) => {
-    const bleed = mmToPx(geometry.bleed);
+interface PageProps {
+    geometry: PageGeometry;
+    pageWidthPx: number;
+    pageHeightPx: number;
+    zoom: number;
+    children?: React.ReactNode;
+}
 
-    const [pageWidth, setPageWidth] = useState(mmToPx(geometry.trimWidth) + bleed);
-    const [pageHeight, setPageHeigth] = useState(mmToPx(geometry.trimHeight) + bleed * 2);
+const Page = ({geometry, pageWidthPx, pageHeightPx, zoom, children}: PageProps) => {
+    const bleed = mmToPx(geometry.bleed, zoom);
 
-    const [innerMargin, setInnerMargin] = useState(mmToPx(geometry.margins.inner));
+    const innerMargin = mmToPx(geometry.margins.inner, zoom);
 
 
     return (
-        <Stage width={pageWidth} height={pageHeight}>
+        <Group width={pageWidthPx} height={pageHeightPx}>
             {/*Background layer*/}
-            <Layer>
-                <Rect
-                    width={pageWidth}
-                    height={pageHeight}
-                    x={0}
-                    y={0}
-                    fill="#FFF"/>
-            </Layer>
+            <Rect
+                width={pageWidthPx}
+                height={pageHeightPx}
+                x={0}
+                y={0}
+                fill="#FFF"/>
+
+            <Group id={`page-content-${geometry.id}`}>
+                {children}
+            </Group>
+
             <PolygraphicalZones
-                pageWidth={pageWidth}
-                pageHeight={pageHeight}
+                pageWidth={pageWidthPx}
+                pageHeight={pageHeightPx}
                 bleed={bleed}
                 innerMargin={innerMargin}
                 isRightPage={geometry.isRightPage} />
-        </Stage>
+        </Group>
     );
 }
 

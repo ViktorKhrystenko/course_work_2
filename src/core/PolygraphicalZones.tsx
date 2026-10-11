@@ -1,4 +1,4 @@
-import {Layer, Rect} from "react-konva";
+import {Group, Rect} from "react-konva";
 
 interface PolygraphicalZonesParams {
     pageWidth: number;
@@ -11,7 +11,7 @@ interface PolygraphicalZonesParams {
 const PolygraphicalZones = ({pageWidth, pageHeight, bleed, innerMargin, isRightPage}: PolygraphicalZonesParams) => {
     return (
         <>
-            <Layer>
+            <Group>
                 {/*Top bleed*/}
                 <Rect
                     width={pageWidth}
@@ -34,23 +34,6 @@ const PolygraphicalZones = ({pageWidth, pageHeight, bleed, innerMargin, isRightP
                         <Rect
                             width={bleed}
                             height={pageHeight}
-                            x={0}
-                            y={0}
-                            fill="#3A8381FF" />
-
-                        {/*Inner margin*/}
-                        <Rect
-                            width={innerMargin}
-                            height={pageHeight}
-                            x={pageWidth - innerMargin}
-                            y={0}
-                            fill="#3A8381FF" />
-                    </>
-                    : <>
-                        {/*Outer bleed*/}
-                        <Rect
-                            width={bleed}
-                            height={pageHeight}
                             x={pageWidth - bleed}
                             y={0}
                             fill="#3A8381FF" />
@@ -63,8 +46,25 @@ const PolygraphicalZones = ({pageWidth, pageHeight, bleed, innerMargin, isRightP
                             y={0}
                             fill="#3A8381FF" />
                     </>
+                    : <>
+                        {/*Outer bleed*/}
+                        <Rect
+                            width={bleed}
+                            height={pageHeight}
+                            x={0}
+                            y={0}
+                            fill="#3A8381FF" />
+
+                        {/*Inner margin*/}
+                        <Rect
+                            width={innerMargin}
+                            height={pageHeight}
+                            x={pageWidth - innerMargin}
+                            y={0}
+                            fill="#3A8381FF" />
+                    </>
                 }
-            </Layer>
+            </Group>
         </>
     );
 };
