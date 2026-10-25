@@ -26,7 +26,8 @@ const Page = ({geometry, pageWidthPx, pageHeightPx, zoom, children}: PageProps) 
                 height={pageHeightPx}
                 x={0}
                 y={0}
-                fill="#FFF"/>
+                fill="#FFF"
+                name="page-background"/>
 
             <Group id={`page-content-${geometry.id}`}>
                 {children}

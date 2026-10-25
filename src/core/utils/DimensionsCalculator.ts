@@ -9,3 +9,7 @@ export const mmToPx = (mm: number, zoom: number = 1, dpi: number = DEFAULT_WEB_D
 export const pxToMm = (px: number, zoom: number = 1, dpi: number = DEFAULT_WEB_DPI): number => {
     return px / (dpi * zoom) * INCH_IN_MM;
 }
+
+export function ptToPx(pt: number): number {
+    return pt * (DEFAULT_WEB_DPI / 72);
+}

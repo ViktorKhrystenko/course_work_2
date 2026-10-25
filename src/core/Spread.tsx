@@ -7,9 +7,11 @@ interface SpreadProps {
     leftPageGeometry?: PageGeometry;
     rightPageGeometry?: PageGeometry;
     zoom: number;
+    leftPageContent?: React.ReactNode;
+    rightPageContent?: React.ReactNode;
 }
 
-const Spread = ({leftPageGeometry, rightPageGeometry, zoom}: SpreadProps) => {
+const Spread = ({leftPageGeometry, rightPageGeometry, zoom, leftPageContent, rightPageContent}: SpreadProps) => {
     if (!leftPageGeometry && !rightPageGeometry) {
         return null;
     }
@@ -47,7 +49,7 @@ const Spread = ({leftPageGeometry, rightPageGeometry, zoom}: SpreadProps) => {
                     >
                         {/* For future content and full spread illustrations */}
                         <Group>
-
+                            {leftPageContent}
                         </Group>
                     </Page>
                 </Group>
@@ -75,7 +77,7 @@ const Spread = ({leftPageGeometry, rightPageGeometry, zoom}: SpreadProps) => {
                     >
                         {/* For future content and full spread illustrations */}
                         <Group>
-
+                            {rightPageContent}
                         </Group>
                     </Page>
                 </Group>
