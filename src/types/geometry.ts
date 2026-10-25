@@ -15,11 +15,3 @@ export interface PageGeometry {
 
     isRightPage: boolean;
 }
-
-
-export interface BoundingBox {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-}
