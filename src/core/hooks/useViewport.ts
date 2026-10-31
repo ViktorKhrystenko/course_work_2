@@ -10,7 +10,6 @@ export const useViewport = () => {
         windowHeight: window.innerHeight
     });
 
-    // Відстеження розміру вікна
     useEffect(() => {
         const handleResize = () => setWindowSize({
             windowWidth: window.innerWidth,
@@ -38,7 +37,6 @@ export const useViewport = () => {
         };
     }, []);
 
-    // Масштабування відносно позиції курсора (Pointer-centric zoom)
     const onWheelZoom = (e: Konva.KonvaEventObject<WheelEvent>) => {
         e.evt.preventDefault();
         const stage = e.target.getStage();

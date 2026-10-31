@@ -2,10 +2,6 @@ import { mmToPx, ptToPx } from "../DimensionsCalculator.ts";
 import type { PageGeometry } from "../../../types/geometry.ts";
 import type { PaginationConfig, PagedTextResult, WrappedLine } from "./types.ts";
 
-/**
- * Розбиває текст на рядки, вимірюючи ширину символів через Canvas API.
- * Враховує розриви рядків (\n) та примусово переносить слова, що перевищують maxWidth.
- */
 export function wrapText(text: string, maxWidth: number, fontSize: number, fontFamily: string = 'Arial'): WrappedLine[] {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
@@ -54,9 +50,6 @@ export function wrapText(text: string, maxWidth: number, fontSize: number, fontF
     return lines;
 }
 
-/**
- * Розподіляє згенеровані рядки по сторінках (пагінація) на основі висоти робочої області.
- */
 export function paginateText(rawText: string, config: PaginationConfig): PagedTextResult[] {
     const { baseGeometry, fontSizePt, lineHeightMultiplier } = config;
 

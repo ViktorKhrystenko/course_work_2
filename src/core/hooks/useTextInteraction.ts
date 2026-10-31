@@ -21,7 +21,6 @@ export const useTextInteraction = ({ pages, zoom, fontSizePt, lineHeightMultipli
     const idealXRef = useRef<number | null>(null);
     const dragStartCaretRef = useRef<number | null>(null);
 
-    // Синхронізація нативного виділення textarea з React-станом
     useEffect(() => {
         const syncSelection = () => {
             requestAnimationFrame(() => {
@@ -38,7 +37,6 @@ export const useTextInteraction = ({ pages, zoom, fontSizePt, lineHeightMultipli
         return () => document.removeEventListener('selectionchange', syncSelection);
     }, []);
 
-    // Обробка навігації клавіатурою (вгору/вниз)
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
             e.preventDefault();
@@ -105,7 +103,6 @@ export const useTextInteraction = ({ pages, zoom, fontSizePt, lineHeightMultipli
         }
     };
 
-    // Допоміжна функція перекладу координат кліку в індекс тексту
     const getIndexFromPointerEvent = (e: KonvaEventObject<PointerEvent | MouseEvent>): number | null => {
         const stage = e.target.getStage();
         if (!stage) {

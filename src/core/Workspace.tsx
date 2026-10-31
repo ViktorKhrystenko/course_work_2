@@ -25,10 +25,8 @@ const Workspace = () => {
     const [fontSizePt] = useState(13);
     const [lineHeightMultiplier] = useState(1.2);
 
-    // Інкапсульована логіка вікна та зуму
     const { zoom, stagePos, setStagePos, windowSize, isPanMode, onWheelZoom } = useViewport();
 
-    // Обчислення розбивки тексту
     const [tempRawText, setTempRawText] = useState("");
     const pages = useMemo(() => {
         return paginateText(tempRawText, {
@@ -40,7 +38,6 @@ const Workspace = () => {
 
     const spreads = useMemo(() => groupPagesIntoSpreads(pages), [pages]);
 
-    // Інкапсульована логіка взаємодії з текстом
     const {
         rawText,
         setRawText,
@@ -54,7 +51,6 @@ const Workspace = () => {
         handleStagePointerUp
     } = useTextInteraction({ pages, zoom, fontSizePt, lineHeightMultiplier, isPanMode });
 
-    // Синхронізуємо локальний стан з хуком для пагінації
     useMemo(() => setTempRawText(rawText), [rawText]);
 
     const VERTICAL_GAP = mmToPx(15, zoom);

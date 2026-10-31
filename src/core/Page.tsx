@@ -12,11 +12,6 @@ export interface PageProps {
     children?: React.ReactNode;
 }
 
-/**
- * Компонент фізичної сторінки (Page).
- * Відповідає за правильне відмальовування шарів сторінки згідно з поліграфічними стандартами (DTP).
- * Гарантує правильний Z-index: фон завжди знизу, контент посередині, а зони вильоту (Bleed/Gutter) - зверху.
- */
 const Page = ({
                   geometry,
                   pageWidthPx,
@@ -24,13 +19,11 @@ const Page = ({
                   zoom,
                   children
               }: PageProps) => {
-    // Конвертація поліграфічних міліметрів у екранні пікселі для передачі в Overlay
     const bleedPx = mmToPx(geometry.bleed, zoom);
     const innerMarginPx = mmToPx(geometry.margins.inner, zoom);
 
     return (
         <Group width={pageWidthPx} height={pageHeightPx}>
-            {/* 1. Шар фону: Найнижчий рівень. Імітує білий аркуш паперу */}
             <Rect
                 width={pageWidthPx}
                 height={pageHeightPx}
@@ -40,13 +33,10 @@ const Page = ({
                 name="page-background"
             />
 
-            {/* 2. Шар контенту: Містить текстові блоки та майбутні ілюстрації */}
             <Group id={`page-content-${geometry.id}`}>
                 {children}
             </Group>
 
-            {/* 3. Шар поліграфічних маркерів: Найвищий рівень (Overlay).
-                Перекриває контент напівпрозорими зонами для візуалізації сліпої зони та обрізу */}
             <PolygraphicalZones
                 pageWidth={pageWidthPx}
                 pageHeight={pageHeightPx}

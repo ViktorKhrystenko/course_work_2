@@ -1,9 +1,6 @@
 import { ptToPx } from "../DimensionsCalculator.ts";
 import type { WrappedLine, PagedTextResult } from "./types.ts";
 
-/**
- * Розраховує відносний індекс символу в тексті на основі локальних координат кліку.
- */
 export function getCharIndexFromClick(lines: WrappedLine[], localX: number, localY: number, fontSizePt: number, lineHeightMultiplier: number = 1.2): number {
     const fontSizePx = ptToPx(fontSizePt);
     const lineHeightPx = fontSizePx * lineHeightMultiplier;
@@ -41,9 +38,6 @@ export function getCharIndexFromClick(lines: WrappedLine[], localX: number, loca
     return charOffsetBeforeLine + charOffsetInLine;
 }
 
-/**
- * Отримує координати (x, y) для відмальовування курсора на основі його індексу в тексті.
- */
 export function getCursorCoordsFromIndex(lines: WrappedLine[], localIndex: number, fontSizePt: number, zoom: number, lineHeightMultiplier: number = 1.2): { x: number, y: number } | null {
     const fontSizePx = ptToPx(fontSizePt) * zoom;
     const lineHeightPx = fontSizePx * lineHeightMultiplier;
@@ -72,10 +66,6 @@ export function getCursorCoordsFromIndex(lines: WrappedLine[], localIndex: numbe
     return null;
 }
 
-/**
- * Обчислює новий індекс каретки при вертикальній навігації (стрілки вгору/вниз),
- * зберігаючи початкову ідеальну X-координату.
- */
 export function getVerticalNavigationIndex(pages: PagedTextResult[], globalCaretIndex: number, direction: 'up' | 'down', fontSizePt: number, zoom: number, targetX: number): number {
     const pageIndex = pages.findIndex(p => {
         const pageTotalChars = p.lines.reduce((sum, l) => sum + l.charsConsumed, 0);

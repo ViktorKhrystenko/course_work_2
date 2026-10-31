@@ -19,7 +19,6 @@ export const SelectionLayer = ({
                                    scaledFontSizePx,
                                    scaledLineHeightPx
                                }: SelectionLayerProps) => {
-    // Розрахунок прямокутників виділення на основі глобальних індексів
     const selectionRects = useMemo(() => {
         if (selectionStart === null || selectionEnd === null || selectionStart === selectionEnd) {
             return [];
@@ -30,7 +29,6 @@ export const SelectionLayer = ({
         const totalCharsInPage = lines.reduce((sum, line) => sum + line.charsConsumed, 0);
         const pageEndIndex = startIndex + totalCharsInPage;
 
-        // Перевірка чи потрапляє виділення на поточну сторінку
         if (maxIndex <= startIndex || minIndex >= pageEndIndex) {
             return [];
         }
@@ -41,7 +39,6 @@ export const SelectionLayer = ({
         const rects = [];
         let currentCharsCount = 0;
 
-        // Створюємо позаекранний контекст для точного вимірювання ширини тексту з урахуванням зуму
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d')!;
         context.font = `${scaledFontSizePx}px Arial`;
@@ -69,7 +66,6 @@ export const SelectionLayer = ({
                     width = context.measureText(" ").width;
                 }
 
-                // Додаємо ширину пробілу, якщо виділення переноситься на наступний рядок
                 if (localEnd >= lineEnd && width > 0) {
                     width += context.measureText(" ").width;
                 }

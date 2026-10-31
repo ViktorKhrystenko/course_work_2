@@ -33,7 +33,6 @@ export const TextBlock = ({
                               lineHeight,
                               zoom
                           }: TextBlockProps) => {
-    // Базові розрахунки розмірів з урахуванням поточного масштабу (zoom)
     const scaledFontSizePx = ptToPx(fontSize) * zoom;
     const scaledLineHeightPx = scaledFontSizePx * lineHeight;
 

@@ -8,13 +8,8 @@ interface PolygraphicalZonesParams {
     isRightPage: boolean;
 }
 
-// Виносимо колір зон у константу для зручної зміни в майбутньому (наприклад, для темної теми)
 const ZONE_COLOR = "#3A8381FF";
 
-/**
- * Візуалізація поліграфічних зон (Overlay).
- * Відображає зони вильоту під обріз (Bleed) та сліпу зону згину корінця (Gutter/Inner Margin).
- */
 const PolygraphicalZones = ({
                                 pageWidth,
                                 pageHeight,
@@ -22,7 +17,6 @@ const PolygraphicalZones = ({
                                 innerMargin,
                                 isRightPage
                             }: PolygraphicalZonesParams) => {
-    // Обчислюємо координати по осі X залежно від того, парна це чи непарна сторінка
     const outerBleedX = isRightPage ?
         pageWidth - bleed
         : 0;
@@ -32,7 +26,6 @@ const PolygraphicalZones = ({
 
     return (
         <Group name="polygraphical-markers">
-            {/* Верхня зона під обріз */}
             <Rect
                 width={pageWidth}
                 height={bleed}
@@ -41,7 +34,6 @@ const PolygraphicalZones = ({
                 fill={ZONE_COLOR}
             />
 
-            {/* Нижня зона під обріз */}
             <Rect
                 width={pageWidth}
                 height={bleed}
@@ -50,7 +42,6 @@ const PolygraphicalZones = ({
                 fill={ZONE_COLOR}
             />
 
-            {/* Зовнішня зона під обріз (завжди з протилежного від корінця боку) */}
             <Rect
                 width={bleed}
                 height={pageHeight}
@@ -59,7 +50,6 @@ const PolygraphicalZones = ({
                 fill={ZONE_COLOR}
             />
 
-            {/* Внутрішня сліпа зона (Gutter) — ховається у згин книги біля корінця */}
             <Rect
                 width={innerMargin}
                 height={pageHeight}

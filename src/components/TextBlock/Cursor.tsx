@@ -26,14 +26,12 @@ export const Cursor = ({
                        }: CursorProps) => {
     const [isCursorVisible, setIsCursorVisible] = useState(true);
 
-    // Управління циклом блимання курсора (500 мс)
     useEffect(() => {
         if (selectionEnd === null || selectionStart !== selectionEnd) {
             setIsCursorVisible(false);
             return;
         }
 
-        // Примусово показуємо курсор під час будь-якої зміни його позиції
         setIsCursorVisible(true);
         const interval = setInterval(() => {
             setIsCursorVisible((v) => !v);
@@ -42,7 +40,6 @@ export const Cursor = ({
         return () => clearInterval(interval);
     }, [selectionStart, selectionEnd]);
 
-    // Обчислення математичних координат каретки відносно поточного масштабу
     const cursorCoords = useMemo(() => {
         if (selectionEnd === null || selectionStart !== selectionEnd) {
             return null;
@@ -51,7 +48,6 @@ export const Cursor = ({
         const localIndex = selectionEnd - startIndex;
         const totalCharsInPage = lines.reduce((sum, line) => sum + line.charsConsumed, 0);
 
-        // Перевірка приналежності курсора до поточної сторінки
         if (localIndex >= 0 && localIndex <= totalCharsInPage) {
             const coords = getCursorCoordsFromIndex(lines, localIndex, fontSize, zoom, lineHeight);
             if (coords) {
